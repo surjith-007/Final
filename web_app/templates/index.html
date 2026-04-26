@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="ECG AI Cardiologist — Real-Time Arrhythmia Detection System powered by Deep Learning">
+    <meta name="theme-color" content="#0a0f1c">
+    <title>ECG AI Cardiologist 🫀</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ─── Header ──────────────────────────────────────── -->
+    <header class="app-header" id="appHeader">
+        <div class="header-inner">
+            <div class="header-brand">
+                <span class="brand-icon" id="heartIcon">🫀</span>
+                <div class="brand-text">
+                    <h1>ECG AI Cardiologist</h1>
+                    <p class="subtitle">Real-Time Arrhythmia Detection System</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Ready</span>
+                </div>
+                <div class="device-badge" id="deviceBadge">
+                    <span class="device-icon">⚡</span>
+                    <span class="device-text">CPU</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Main Content ────────────────────────────────── -->
+    <main class="app-main" id="appMain">
+        <div class="main-grid">
+
+            <!-- Upload Panel -->
+            <section class="panel upload-panel" id="uploadPanel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="panel-icon">📁</span>
+                        Upload ECG
+                    </h2>
+                </div>
+                <div class="panel-body">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-content" id="dropZoneContent">
+                            <div class="drop-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <p class="drop-text">Drag & drop ECG CSV file</p>
+                            <p class="drop-subtext">or click to browse</p>
+                            <span class="drop-formats">Supported: .csv (8-lead format)</span>
+                        </div>
+                        <input type="file" id="fileInput" accept=".csv" hidden>
+                    </div>
+
+                    <!-- File Info (shown after upload) -->
+                    <div class="file-info" id="fileInfo" style="display:none;">
+                        <div class="file-info-header">
+                            <span class="file-icon">📄</span>
+                            <div class="file-details">
+                                <span class="file-name" id="fileName">—</span>
+                                <span class="file-meta" id="fileMeta">—</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="btnClear" type="button">Clear</button>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="upload-controls">
+                        <button class="btn btn-primary" id="btnAnalyze" disabled>
+                            <span class="btn-icon">▶</span>
+                            <span class="btn-label">Start Monitoring</span>
+                        </button>
+                        <div class="speed-control" id="speedControl" style="display:none;">
+                            <label class="speed-label">Speed</label>
+                            <input type="range" id="speedSlider" min="1" max="10" value="5" class="speed-slider">
+                            <span class="speed-value" id="speedValue">5x</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ECG Monitor Panel -->
+            <section class="panel monitor-panel" id="monitorPanel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="panel-icon">📈</span>
+                        Live ECG Monitor
+                    </h2>
+                    <div class="monitor-controls">
+                        <select class="lead-select" id="leadSelect">
+                            <option value="0">Lead I</option>
+                            <option value="1">Lead II</option>
+                            <option value="2">Lead III</option>
+                            <option value="3">Lead aVR</option>
+                            <option value="4">Lead aVL</option>
+                            <option value="5">Lead aVF</option>
+                            <option value="6">Lead V1</option>
+                            <option value="7">Lead V2</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-body monitor-body">
+                    <div class="canvas-wrapper" id="canvasWrapper">
+                        <canvas id="ecgCanvas"></canvas>
+                        <div class="monitor-overlay" id="monitorOverlay">
+                            <div class="overlay-content">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                                <p>Upload an ECG file to begin</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="monitor-info-bar" id="monitorInfoBar">
+                        <span class="info-item" id="infoSamples">Samples: —</span>
+                        <span class="info-item" id="infoChannels">Channels: —</span>
+                        <span class="info-item" id="infoProgress">Progress: —</span>
+                        <span class="info-item time-display" id="infoTime">00:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diagnosis Panel -->
+            <section class="panel diagnosis-panel" id="diagnosisPanel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="panel-icon">🩺</span>
+                        Diagnosis
+                    </h2>
+                </div>
+                <div class="panel-body">
+                    <!-- Primary Diagnosis -->
+                    <div class="diagnosis-primary" id="diagnosisPrimary">
+                        <div class="diagnosis-waiting" id="diagnosisWaiting">
+                            <div class="waiting-pulse"></div>
+                            <p>Waiting for signal...</p>
+                        </div>
+                        <div class="diagnosis-result" id="diagnosisResult" style="display:none;">
+                            <div class="diagnosis-class-badge" id="diagClassBadge">
+                                <span class="diagnosis-label">Detected</span>
+                                <span class="diagnosis-class" id="diagClass">—</span>
+                            </div>
+                            <div class="confidence-ring-wrapper">
+                                <div class="confidence-ring" id="confidenceRing">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                                        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+                                    </svg>
+                                    <div class="ring-text">
+                                        <span class="ring-value" id="ringValue">0</span>
+                                        <span class="ring-unit">%</span>
+                                    </div>
+                                </div>
+                                <span class="confidence-label">Confidence</span>
+                            </div>
+                            <p class="diagnosis-desc" id="diagDesc">—</p>
+                        </div>
+                    </div>
+
+                    <!-- Class Probabilities -->
+                    <div class="prob-section" id="probSection">
+                        <h3 class="prob-title">Class Probabilities</h3>
+                        <div class="prob-bars" id="probBars">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ─── Footer ──────────────────────────────────────── -->
+    <footer class="app-footer" id="appFooter">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span class="model-badge">ResNet-1D · PyTorch</span>
+                <span class="footer-sep">·</span>
+                <span class="footer-info">8 Leads · 5 Classes · 2000 Samples</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-copy">ECG AI Cardiologist © 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── Loading Overlay ─────────────────────────────── -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <p class="loading-text" id="loadingText">Processing...</p>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

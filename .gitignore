@@ -1,0 +1,19 @@
+# Python environments
+.venv/
+env/
+venv/
+__pycache__/
+*.pyc
+
+# Large datasets and zip files (GitHub file size limits)
+*.zip
+ecgdataset(npy)/
+ecgdatasetcsv/
+train*saved_model/
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.user
